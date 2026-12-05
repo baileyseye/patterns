@@ -14,6 +14,8 @@ public class BridgeService {
     public void execute() {
         for (Animal animal : animals) {
             animal.showBehavior();
+
+            System.out.println("123");
         }
     }
 }

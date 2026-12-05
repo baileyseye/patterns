@@ -264,7 +264,19 @@
             '<div class="hero-stats"><span class="stat"><b>' + patterns.length + '</b> паттернов</span>' +
             '<span class="stat"><b>' + Object.keys(CATS).length + '</b> категорий</span>' +
             '<span class="stat"><b>' + totalClasses + '</b> Java-классов</span>' +
-            '<span class="stat"><b>0</b> зависимостей</span></div></section>' +
+            '<span class="stat"><b>0</b> зависимостей</span></div>' +
+            '<svg class="hero-art" viewBox="0 0 440 340" aria-hidden="true" focusable="false">' +
+            '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path class="ha-accent" d="M68 122 220 76l152 46-152 46Z"/>' +
+            '<path d="M68 178 220 132l152 46-152 46Z"/>' +
+            '<path d="M68 234 220 188l152 46-152 46Z"/>' +
+            '<path d="M68 122v56M68 178v56M372 122v56M372 178v56"/>' +
+            '<path d="M220 76v112" stroke-dasharray="4 5"/>' +
+            '<path d="M220 188v46" stroke-dasharray="4 5"/>' +
+            '<path d="M194 122c8-8 44-8 52 0-8 8-44 8-52 0Z"/>' +
+            '<circle cx="221" cy="122" r="4.5"/>' +
+            '</g>' +
+            '</svg></section>' +
             '<div id="groups"></div><div id="homeEmpty" class="empty" hidden>Ничего не найдено.</div>';
         var groupsHost = view.querySelector('#groups');
         Object.keys(CATS).forEach(function (catKey) {
@@ -367,7 +379,7 @@
 
     /* ----- Сайдбар, поиск ----- */
     function buildSidebar() {
-        var html = '<a class="side-link" href="#/" data-home="1"><span class="n">⌂</span>Главная</a>';
+        var html = '<a class="side-link" href="#/" data-home="1"><span class="n">00</span>Главная</a>';
         Object.keys(CATS).forEach(function (catKey) {
             var list = patterns.filter(function (p) { return p.category === catKey; });
             if (!list.length) return;
