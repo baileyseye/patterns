@@ -206,3 +206,7 @@ patterns/
 ## 📄 License
 
 [MIT](./LICENSE) © 2026 baileyes/eyes
+
+---
+
+<img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=a0065889-b651-4376-a579-d45b6e1951d1" />
