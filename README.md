@@ -1,11 +1,15 @@
 # patterns · baileyes/eyes
 
-Интерактивная визуализация паттернов проектирования (GoF) на **Java Spring Boot** — с живыми JS-демо, UML-структурами и исходным кодом.
+**[Русский](README.md)** · [English](README.en.md)
 
-[![Java 8+](https://img.shields.io/badge/Java-8%2B-orange?style=flat-square&logo=java)](https://www.oracle.com/java/)
-[![Spring Boot 2.7](https://img.shields.io/badge/Spring%20Boot-2.7.18-brightgreen?style=flat-square&logo=spring)](https://spring.io/projects/spring-boot)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](./LICENSE)
-[![No Dependencies](https://img.shields.io/badge/Frontend-No%20CDN%2FBuilds-blue?style=flat-square)](./src/main/resources/static/)
+<p align="left">
+  <a href="https://github.com/baileyseye/patterns/actions/workflows/deploy-pages.yml"><img src="https://github.com/baileyseye/patterns/actions/workflows/deploy-pages.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg" alt="License: AGPL-3.0">
+  <img src="https://img.shields.io/badge/Java-8%2B-orange?logo=openjdk&logoColor=white" alt="Java 8+">
+  <img src="https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github" alt="Demo">
+</p>
+
+Интерактивная визуализация паттернов проектирования (GoF) на **Java Spring Boot** — с живыми JS-демо, UML-структурами и исходным кодом.
 
 ---
 
@@ -205,7 +209,7 @@ patterns/
 
 ## 📄 License
 
-[MIT](./LICENSE) © 2026 baileyes/eyes
+[AGPL-3.0](./LICENSE) © 2026 baileyes/eyes
 
 ---
 
