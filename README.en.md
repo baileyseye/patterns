@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github" alt="Demo">
 </p>
 
-An interactive visualization of design patterns (GoF) on **Java Spring Boot** — with live JS demos, UML structures and source code.
+An interactive visualization of design patterns (GoF) on **Java Spring Boot**, with live JS demos, UML structures and source code.
 
 ---
 
@@ -37,13 +37,13 @@ java -jar build/patterns-visualization-0.0.1-SNAPSHOT.jar
 http://localhost:8080
 ```
 
-The frontend is static — it is served by the embedded Tomcat from `src/main/resources/static/`.
+The frontend is static: it is served by the embedded Tomcat from `src/main/resources/static/`.
 
 ---
 
 ## 🌐 Deploying to GitHub Pages
 
-The frontend makes no requests to the backend — every interactive demo runs in the browser, so the site can be published as ordinary static content.
+The frontend makes no requests to the backend: every interactive demo runs in the browser, so the site can be published as ordinary static content.
 
 On a push to `master`, the workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) copies `src/main/resources/static/` and publishes it to GitHub Pages.
 
@@ -51,7 +51,7 @@ On a push to `master`, the workflow [`.github/workflows/deploy-pages.yml`](.gith
 2. Push to `master` (or run it manually: **Actions → Deploy frontend to GitHub Pages → Run workflow**).
 3. The site will be available at `https://baileyseye.github.io/patterns/`.
 
-Alternatives that need no Actions setup — Cloudflare Pages, Netlify or Vercel: point the root at `src/main/resources/static`, leave the build command empty and choose no framework.
+Alternatives that need no Actions setup: Cloudflare Pages, Netlify or Vercel. point the root at `src/main/resources/static`, leave the build command empty and choose no framework.
 
 ---
 
@@ -63,7 +63,7 @@ Alternatives that need no Actions setup — Cloudflare Pages, Netlify or Vercel:
 
 | # | Pattern | Module | Description |
 |---|---------|--------|----------|
-| 01 | **Factory Method + Abstract Factory** | `factory/` | `ToyFactory.someOperation()` + `PetToyFactory` — two levels of factories. Products: `PetToy`, `BallToy`, `RopeToy`, `DogChewToy`, `CatScratcher` |
+| 01 | **Factory Method + Abstract Factory** | `factory/` | `ToyFactory.someOperation()` + `PetToyFactory`: two levels of factories. Products: `PetToy`, `BallToy`, `RopeToy`, `DogChewToy`, `CatScratcher` |
 
 ### GoF · Behavioral
 
@@ -73,7 +73,7 @@ Alternatives that need no Actions setup — Cloudflare Pages, Netlify or Vercel:
 |---|---------|--------|----------|
 | 02 | **Strategy** | `strategy/` | `Map<Animals, AnimalStrategy>` inside `AnimalContext`: strategy selection without `switch`. Strategies: `CatStrategy`, `DogStrategy` |
 | 03 | **State** | `state/` | A document lifecycle of five states: three non-terminal (`UNDER_REVIEW`, `AWAITING_CONFIRMATION`, `REVISION_REQUIRED`) and two terminal ones. Transitions are defined in the `DocumentState` enum. Classes: `Document`, `DocumentService` |
-| 04 | **Chains** (Chain of Responsibility) | `chains/` | `ChainManager` runs `ProcessDataDto` through a `List<ChainPart>` ordered by `@Order`; the DTO changes at every link. The second frame is `VariantChainManager` + `@ConditionalOnProperty(chain.mode)`: Spring picks either the `address` strategy (`1,3,5,7` — address normalization) or `delivery` (`2,4,6,8` — delivery enrichment) (Strategy inside Chain) |
+| 04 | **Chains** (Chain of Responsibility) | `chains/` | `ChainManager` runs `ProcessDataDto` through a `List<ChainPart>` ordered by `@Order`; the DTO changes at every link. The second frame is `VariantChainManager` + `@ConditionalOnProperty(chain.mode)`: Spring picks either the `address` strategy (`1,3,5,7`: address normalization) or `delivery` (`2,4,6,8`: delivery enrichment) (Strategy inside Chain) |
 
 ### GoF · Structural
 
@@ -94,7 +94,7 @@ Alternatives that need no Actions setup — Cloudflare Pages, Netlify or Vercel:
 |---|---------|--------|----------|
 | 09 | **Circuit-breaker** (Spring Aspect) | `circuit-breaker/` | `CircuitBreakerAspect` automatically wraps service methods in `defaultCircuitBreaker`. If the class already has a `CircuitBreaker` field, the aspect performs `pjp.proceed()` and does not impose the default policy: the service calls `userDataCircuitBreaker` itself with its own thresholds. The demo shows two sets of metrics and a "service owns its CircuitBreaker" mode |
 | 10 | **GlobalExceptionHandler** | `exceptionhandler/` | Centralized error handling via `@RestControllerAdvice` + `@ExceptionHandler`: exception type → HTTP status and `ErrorResponse`. `@Order(Integer.MIN_VALUE)` protects security logic from a conflicting handler; `buildErrorResponseEntity` adds suppressed exceptions without changing the status |
-| 11 | **Logger-starter** | `logger-starter/` | Color aspect logger: intercepts `..controller..*` and `..service..*`, colors lines by HTTP method (GET — green, POST — yellow, DELETE — red), service — blue, errors — bright red. Configured through auto-configuration |
+| 11 | **Logger-starter** | `logger-starter/` | Color aspect logger: intercepts `..controller..*` and `..service..*`, colors lines by HTTP method (GET green, POST yellow, DELETE red), service blue, errors bright red. Configured through auto-configuration |
 | 12 | **Kafka-starter** | `kafka-starter/` | Producer + Consumer: acks 0/1/all, `min.insync.replicas`, idempotence and transactions, partitions vs consumer group, broadcast via a unique group, ConsumerOld/ConsumerNew versions. Custom JSON/Avro |
 
 ### Integration
@@ -116,7 +116,7 @@ Alternatives that need no Actions setup — Cloudflare Pages, Netlify or Vercel:
 | 16 | **Rate Limiter** | `rate-limiter/` | Token bucket per key (user/IP/tenant): burst within capacity, refill, `429 + Retry-After`; in-memory or atomic Redis Lua |
 | 17 | **Retry + Jitter** | `retry-jitter/` | Exponential backoff with full jitter: `base × 2^attempt` + a random spread, so clients do not cause a retry storm |
 | 18 | **Dead Letter Topic** | `dead-letter-topic/` | `DefaultErrorHandler` + `DeadLetterPublishingRecoverer`: once the retries are exhausted, the poison message goes to `orders.DLT`, then replay |
-| 19 | **Retry Topic** | `retry-topic/` | `@RetryableTopic`: non-blocking retries via `orders-retry-0/1/2`, after them — `orders.DLT`, and the main consumer keeps working |
+| 19 | **Retry Topic** | `retry-topic/` | `@RetryableTopic`: non-blocking retries via `orders-retry-0/1/2`, after them the message goes to `orders.DLT`, and the main consumer keeps working |
 | 20 | **Backpressure** | `backpressure/` | Bounded queue + `ThreadPoolExecutor` + rejection policy: Abort → 429/503, CallerRuns, DiscardOldest, Discard |
 
 ### Distributed Data
@@ -133,25 +133,25 @@ Alternatives that need no Actions setup — Cloudflare Pages, Netlify or Vercel:
 
 ### Main screen
 
-The general visualization UI — navigation across patterns, categories, cards with UML diagrams.
+The general visualization UI: navigation across patterns, categories, cards with UML diagrams.
 
 ![Main screen](docs/screenshots/01-overview.png)
 
-### Chains — interactive demo
+### Chains: interactive demo
 
-Visualization of the data processing chain: `ChainManager → FirstChainPart → SecondChainPart → Result`. The order of the steps is defined by Spring's `@Order`, and below the pipeline you can see a snapshot of `ProcessDataDto` at every stage — which fields each link changed.
+Visualization of the data processing chain: `ChainManager → FirstChainPart → SecondChainPart → Result`. The order of the steps is defined by Spring's `@Order`, and below the pipeline you can see a snapshot of `ProcessDataDto` at every stage: which fields each link changed.
 
-The second frame shows the synergy with **Strategy**: `VariantChainManager` injects `List<VariantChainPart>`, and `@ConditionalOnProperty(name = "chain.mode")` keeps in the context either the `address` strategy — links `1,3,5,7` (address normalization) — or `delivery` — links `2,4,6,8` (delivery enrichment). The manager and the interface do not change — what changes is the strategy that assembles the chain.
+The second frame shows the synergy with **Strategy**: `VariantChainManager` injects `List<VariantChainPart>`, and `@ConditionalOnProperty(name = "chain.mode")` keeps in the context either the `address` strategy with links `1,3,5,7` (address normalization), or `delivery` with links `2,4,6,8` (delivery enrichment). The manager and the interface do not change: only the strategy that assembles the chain does.
 
 ![Chains Demo](docs/screenshots/02-chains-demo.png)
 
-### Chains — Java code
+### Chains: Java code
 
 `FirstChainPart` and `SecondChainPart` really transform `AddressData` and return a new `ProcessDataDto`. The variant links are marked with `@ConditionalOnProperty`, and `VariantChainManager` works with whatever list Spring has assembled.
 
 ![Chains Code](docs/screenshots/03-chains-code.png)
 
-### Kafka — advanced mode
+### Kafka: advanced mode
 
 Four interactive frames: ACKs/ISR and failures, partitions vs consumers in a group, broadcast with a unique group, ConsumerOld/ConsumerNew migration. Shown here: `acks=0/1/all`, `min.insync.replicas`, producer/consumer crashes, an unavailable topic and the "1 partition → 1 consumer" rule.
 

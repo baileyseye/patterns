@@ -2,12 +2,12 @@
 
 Схема для CQRS-lite:
 
-- `postgres-0.postgres-headless` — primary: сюда идут `@Transactional`-команды.
-- `postgres-1.postgres-headless`, `postgres-2.postgres-headless` — реплики.
+- `postgres-0.postgres-headless`: primary, сюда идут `@Transactional`-команды.
+- `postgres-1.postgres-headless`, `postgres-2.postgres-headless`: реплики.
 - Headless Service (`clusterIP: None`) даёт стабильные DNS-имена pod-ов, но **не балансирует** запросы между репликами.
 - Для чтения нужен отдельный read-service/оператор (Patroni, CloudNativePG `-ro` service и т.п.),
   который отдаёт только реплики. Не отправляйте read-трафик на все pod-ы headless-сервиса:
-  иначе часть чтений попадёт на primary, а часть — на отстающие реплики.
+  иначе часть чтений попадёт на primary, а часть на отстающие реплики.
 
 Важно:
 
