@@ -1,5 +1,6 @@
 package baileyes.eyes.loggerstarter.demo.service;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -14,7 +15,7 @@ public class DemoService {
     private final Map<Long, String> orders = new ConcurrentHashMap<>();
 
     public List<String> findAll() {
-        return List.of("user-1", "user-2");
+        return Arrays.asList("user-1", "user-2");
     }
 
     public String create(String payload) {

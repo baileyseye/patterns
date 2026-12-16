@@ -1,10 +1,10 @@
 package baileyes.eyes.strategy.service.strategy;
 
-import baileyes.eyes.strategy.enam.Animals;
+import baileyes.eyes.strategy.enums.Animals;
 import baileyes.eyes.strategy.service.AnimalStrategy;
 import baileyes.eyes.strategy.service.strategy.subjects.CatStrategy;
 import baileyes.eyes.strategy.service.strategy.subjects.DogStrategy;
-import jakarta.annotation.PostConstruct;
+import javax.annotation.PostConstruct;
 import java.util.HashMap;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;

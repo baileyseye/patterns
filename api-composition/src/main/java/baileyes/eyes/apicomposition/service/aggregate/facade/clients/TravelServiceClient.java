@@ -1,7 +1,8 @@
-package baileyes.eyes.apicomposition.service.agregate.facade.clients;
+package baileyes.eyes.apicomposition.service.aggregate.facade.clients;
 
 import baileyes.eyes.apicomposition.dto.ClientDto;
 import baileyes.eyes.apicomposition.dto.TravelAgreementDto;
+import baileyes.eyes.apicomposition.dto.TravelInsuredPeopleDto;
 import baileyes.eyes.apicomposition.feign.TravelClient;
 import baileyes.eyes.apicomposition.feign.UserClient;
 import java.util.List;
@@ -12,6 +13,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -35,9 +37,9 @@ public class TravelServiceClient implements ConcurrentClientService {
                     .flatMap(agreement -> agreement.getTravelInsuredPeople().stream())
                     .map(TravelInsuredPeopleDto::getClientId)
                     .distinct()
-                    .toList();
+                    .collect(Collectors.toList());
 
-            var clients = userClient.getClientsByIdIn(clientIds);
+            ResponseEntity<List<ClientDto>> clients = userClient.getClientsByIdIn(clientIds);
 
             return Objects.requireNonNull(clients.getBody()).stream()
                     .collect(Collectors.toMap(ClientDto::getClientId, Function.identity()));

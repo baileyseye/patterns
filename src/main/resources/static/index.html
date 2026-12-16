@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Интерактивная визуализация паттернов проектирования Java Spring Boot — репозиторий baileyes/eyes">
+<meta name="description" content="Интерактивная визуализация паттернов и приёмов Java Spring Boot: суть, UML-структура, живые демо и исходный код из репозитория baileyes/eyes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="patterns · baileyes/eyes">
+<meta property="og:description" content="Интерактивная визуализация паттернов и приёмов Java Spring Boot: суть, UML-структура, живые демо и исходный код из репозитория baileyes/eyes">
+<meta property="og:url" content="https://baileyseye.github.io/patterns/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="patterns · baileyes/eyes">
+<meta name="twitter:description" content="Интерактивная визуализация паттернов и приёмов Java Spring Boot: суть, UML-структура, живые демо и исходный код.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b0f14">
 <title>patterns · baileyes/eyes</title>
@@ -27,7 +34,7 @@
     </svg>
   </button>
 
-  <a class="brand" href="#/" aria-label="На главную">
+  <a class="brand" href="#/" aria-label="patterns baileyes/eyes · Spring Boot — на главную">
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 64 64" width="36" height="36">
         <rect width="64" height="64" rx="15" fill="#4ea1ff"/>
@@ -86,15 +93,20 @@
 
 <footer class="global-footer">
   <span>© 2026 baileyes/eyes — статический фронтенд из <code>src/main/resources/static/</code></span>
-  <span>Работает без бэкенда — локально или на GitHub Pages</span>
+  <span>Работает без бэкенда — локально или на GitHub Pages · <a href="https://github.com/baileyseye/patterns" rel="noopener">исходники</a></span>
 </footer>
 
-<!-- Аналитика Scarf: 1×1 пиксель, без cookies -->
+<noscript>
+  <div class="noscript">Для интерактивных демо и навигации нужен JavaScript. Исходники паттернов лежат в папках репозитория.</div>
+</noscript>
+
+<!-- Аналитика Scarf: 1×1 пиксель, без cookies; описан в README -->
 <img width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:-9999px"
      referrerpolicy="no-referrer-when-downgrade"
      src="https://static.scarf.sh/a.png?x-pxid=a0065889-b651-4376-a579-d45b6e1951d1">
 
-<!-- Один скрипт: ядро + все 21 паттерн -->
+<!-- Индекс для главной/поиска + ядро; модули паттернов грузятся по требованию из patterns/<id>.js -->
+<script src="pattern-index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

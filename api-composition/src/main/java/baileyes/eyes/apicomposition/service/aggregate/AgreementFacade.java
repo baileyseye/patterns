@@ -1,13 +1,17 @@
-package baileyes.eyes.apicomposition.service.agregate;
+package baileyes.eyes.apicomposition.service.aggregate;
 
+import baileyes.eyes.apicomposition.dto.ClientDto;
 import baileyes.eyes.apicomposition.dto.CommonDto;
-import baileyes.eyes.apicomposition.service.agregate.facade.agreements.ConcurrentAgreementsService;
-import baileyes.eyes.apicomposition.service.agregate.facade.agreements.DmsAgreementsService;
-import baileyes.eyes.apicomposition.service.agregate.facade.agreements.PropertyAgreementsService;
-import baileyes.eyes.apicomposition.service.agregate.facade.agreements.TravelAgreementsService;
-import baileyes.eyes.apicomposition.service.agregate.facade.clients.ConcurrentClientService;
-import baileyes.eyes.apicomposition.service.agregate.facade.clients.DmsServiceClient;
-import baileyes.eyes.apicomposition.service.agregate.facade.clients.TravelServiceClient;
+import baileyes.eyes.apicomposition.service.aggregate.facade.agreements.ConcurrentAgreementsService;
+import baileyes.eyes.apicomposition.service.aggregate.facade.agreements.DmsAgreementsService;
+import baileyes.eyes.apicomposition.service.aggregate.facade.agreements.PropertyAgreementsService;
+import baileyes.eyes.apicomposition.service.aggregate.facade.agreements.TravelAgreementsService;
+import baileyes.eyes.apicomposition.service.aggregate.facade.clients.ConcurrentClientService;
+import baileyes.eyes.apicomposition.service.aggregate.facade.clients.DmsServiceClient;
+import baileyes.eyes.apicomposition.service.aggregate.facade.clients.TravelServiceClient;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -58,9 +62,9 @@ public class AgreementFacade {
      */
     public CompletableFuture<Map<String, List<CommonDto>>> getAggregatedAgreements(
             UUID individualId) {
-        var agreementServices = getConcurrentAgreementsServices();
+        List<ConcurrentAgreementsService<?>> agreementServices = getConcurrentAgreementsServices();
 
-        var clientServices = getConcurrentClientServices();
+        List<ConcurrentClientService> clientServices = getConcurrentClientServices();
 
         return getMapCompletableFuture(individualId,
                 agreementServices,
@@ -72,12 +76,13 @@ public class AgreementFacade {
             List<ConcurrentAgreementsService<?>> agreementServices,
             List<ConcurrentClientService> clientServices) {
 
-        var agreementsFuture = getListCompletableFuture(individualId, agreementServices);
-        var clientsFuture = getCompletableFuture(individualId, clientServices);
+        CompletableFuture<List<CommonDto>> agreementsFuture =
+                getListCompletableFuture(individualId, agreementServices);
+        CompletableFuture<List<CommonDto>> clientsFuture =
+                getCompletableFuture(individualId, clientServices);
 
-        return
-                CompletableFuture.allOf(agreementsFuture, clientsFuture)
-                        .thenApply(voidResult -> {
+        return CompletableFuture.allOf(agreementsFuture, clientsFuture)
+                .thenApply(voidResult -> {
                             Map<String, List<CommonDto>> response = new LinkedHashMap<>();
                             response.put("agreements", agreementsFuture.join());
                             response.put("clients", clientsFuture.join());
@@ -88,42 +93,56 @@ public class AgreementFacade {
     private static CompletableFuture<List<CommonDto>> getCompletableFuture(UUID individualId,
             @NotNull List<ConcurrentClientService> clientServices) {
 
-        return CompletableFuture.allOf(
-                        clientServices.stream()
-                                .map(service -> service.getClientsByAgreements(individualId))
-                                .toArray(CompletableFuture[]::new))
-                .thenApply(voidResult -> clientServices.stream()
-                        .flatMap(service -> service.getClientsByAgreements(individualId).join()
-                                .values().stream())
+        List<CompletableFuture<Map<UUID, ClientDto>>> futures =
+                new ArrayList<>();
+
+        for (ConcurrentClientService service : clientServices) {
+            futures.add(service.getClientsByAgreements(individualId)
+                    .handle((result, error) -> error != null || result == null
+                            ? Collections.<UUID, ClientDto>emptyMap()
+                            : result));
+        }
+
+        return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
+                .thenApply(voidResult -> futures.stream()
+                        .flatMap(future -> future.join().values().stream())
+                        .map(CommonDto.class::cast)
                         .collect(Collectors.toList()));
     }
 
     private static CompletableFuture<List<CommonDto>> getListCompletableFuture(UUID individualId,
             @NotNull List<ConcurrentAgreementsService<?>> agreementServices) {
 
-        return CompletableFuture.allOf(
-                        agreementServices.stream()
-                                .map(service -> service.getAgreements(individualId))
-                                .toArray(CompletableFuture[]::new))
-                .thenApply(voidResult -> agreementServices.stream()
-                        .flatMap(service -> service.getAgreements(individualId).join().stream())
+        List<CompletableFuture<List<CommonDto>>> futures =
+                new ArrayList<>();
+
+        for (ConcurrentAgreementsService<?> service : agreementServices) {
+            futures.add(service.getAgreements(individualId)
+                    .<List<CommonDto>>handle((result, error) -> error != null || result == null
+                            ? Collections.<CommonDto>emptyList()
+                            : new ArrayList<CommonDto>(result)));
+        }
+
+        return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
+                .thenApply(voidResult -> futures.stream()
+                        .flatMap(future -> future.join().stream())
                         .collect(Collectors.toList()));
     }
 
     @Contract(value = " -> new", pure = true)
     private @NotNull @Unmodifiable List<ConcurrentClientService> getConcurrentClientServices() {
-        return List.of(
+        return Collections.unmodifiableList(Arrays.<ConcurrentClientService>asList(
                 dmsServiceClient,
                 travelServiceClient
-        );
+        ));
     }
 
     @Contract(value = " -> new", pure = true)
     private @Unmodifiable List<ConcurrentAgreementsService<?>> getConcurrentAgreementsServices() {
-        return List.of(
+        return Collections.unmodifiableList(Arrays.<ConcurrentAgreementsService<?>>asList(
                 dmsService,
                 propertyService,
                 travelService
-        );
+        ));
     }
 }

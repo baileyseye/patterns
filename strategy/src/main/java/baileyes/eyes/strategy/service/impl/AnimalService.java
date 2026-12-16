@@ -1,6 +1,6 @@
 package baileyes.eyes.strategy.service.impl;
 
-import baileyes.eyes.strategy.enam.Animals;
+import baileyes.eyes.strategy.enums.Animals;
 import baileyes.eyes.strategy.service.strategy.AnimalContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

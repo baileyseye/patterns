@@ -1,7 +1,7 @@
 package baileyes.eyes.apicomposition.service;
 
 import baileyes.eyes.apicomposition.dto.CommonDto;
-import baileyes.eyes.apicomposition.service.agregate.AgreementFacade;
+import baileyes.eyes.apicomposition.service.aggregate.AgreementFacade;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;

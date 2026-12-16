@@ -1,4 +1,4 @@
-package baileyes.eyes.strategy.enam;
+package baileyes.eyes.strategy.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

@@ -1,4 +1,4 @@
-package baileyes.eyes.state.state.enam;
+package baileyes.eyes.state.state.enums;
 
 import baileyes.eyes.state.dto.Document;
 import lombok.extern.slf4j.Slf4j;

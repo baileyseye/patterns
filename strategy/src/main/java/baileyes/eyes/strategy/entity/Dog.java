@@ -1,7 +1,7 @@
 package baileyes.eyes.strategy.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import javax.persistence.Entity;
+import javax.persistence.Id;
 import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

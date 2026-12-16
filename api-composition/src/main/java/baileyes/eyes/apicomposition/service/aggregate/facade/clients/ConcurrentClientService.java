@@ -1,4 +1,4 @@
-package baileyes.eyes.apicomposition.service.agregate.facade.clients;
+package baileyes.eyes.apicomposition.service.aggregate.facade.clients;
 
 import baileyes.eyes.apicomposition.dto.ClientDto;
 import java.util.Map;

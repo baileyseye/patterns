@@ -10,6 +10,7 @@ import org.apache.kafka.common.TopicPartition;
 import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.util.Collections;
+import java.util.stream.Collectors;
 
 /**
  * Реализация консюмера
@@ -45,7 +46,7 @@ public class KafkaConsumerServiceImpl implements KafkaConsumerService {
         } else {
             List<TopicPartition> topicPartitions = partitions.stream()
                 .map(partition -> new TopicPartition(topic, partition))
-                .toList();
+                .collect(Collectors.toList());
             consumer.assign(topicPartitions);
         }
 

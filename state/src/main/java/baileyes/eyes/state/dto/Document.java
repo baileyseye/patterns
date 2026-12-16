@@ -1,6 +1,6 @@
 package baileyes.eyes.state.dto;
 
-import baileyes.eyes.state.state.enam.DocumentState;
+import baileyes.eyes.state.state.enums.DocumentState;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.stereotype.Component;

@@ -1,7 +1,7 @@
 package baileyes.eyes.state.state;
 
 import baileyes.eyes.state.dto.Document;
-import baileyes.eyes.state.state.enam.DocumentState;
+import baileyes.eyes.state.state.enums.DocumentState;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

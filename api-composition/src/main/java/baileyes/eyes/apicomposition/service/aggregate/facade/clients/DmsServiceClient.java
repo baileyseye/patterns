@@ -1,4 +1,4 @@
-package baileyes.eyes.apicomposition.service.agregate.facade.clients;
+package baileyes.eyes.apicomposition.service.aggregate.facade.clients;
 
 import baileyes.eyes.apicomposition.dto.ClientDto;
 import baileyes.eyes.apicomposition.dto.DmsAgreementDto;
@@ -12,6 +12,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -34,9 +35,9 @@ public class DmsServiceClient implements ConcurrentClientService {
             List<DmsAgreementDto> dmsAgreementDtos = dmsClient.getAgreementsByIndividualId(individualId);
             List<UUID> clientIds = dmsAgreementDtos.stream()
                     .map(DmsAgreementDto::getClientId)
-                    .toList();
+                    .collect(Collectors.toList());
 
-            var clients = userClient.getClientsByIdIn(clientIds);
+            ResponseEntity<List<ClientDto>> clients = userClient.getClientsByIdIn(clientIds);
 
             return Objects.requireNonNull(clients.getBody()).stream()
                     .collect(Collectors.toMap(ClientDto::getClientId, Function.identity()));

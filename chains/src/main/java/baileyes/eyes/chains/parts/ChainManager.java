@@ -30,7 +30,7 @@ public class ChainManager {
     private ProcessDataDto<?> run(ProcessDataDto<?> process) {
         ProcessDataDto<?> current = process;
 
-        for (var chainPart : chain) {
+        for (ChainPart chainPart : chain) {
             log.info("{}: input {}", chainPart.getClass().getSimpleName(), current.getData());
             current = chainPart.process(current);
             log.info("{}: output {}", chainPart.getClass().getSimpleName(), current.getData());

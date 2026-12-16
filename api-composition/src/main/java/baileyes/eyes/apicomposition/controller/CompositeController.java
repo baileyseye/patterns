@@ -1,4 +1,4 @@
-package baileyes.eyes.apicomposition.cotroller;
+package baileyes.eyes.apicomposition.controller;
 
 import baileyes.eyes.apicomposition.dto.CommonDto;
 import baileyes.eyes.apicomposition.service.AgreementService;

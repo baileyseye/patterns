@@ -1,4 +1,4 @@
-package baileyes.eyes.apicomposition.service.agregate.facade.agreements;
+package baileyes.eyes.apicomposition.service.aggregate.facade.agreements;
 
 import baileyes.eyes.apicomposition.dto.PropertyAgreementDto;
 import baileyes.eyes.apicomposition.feign.PropertyClient;
