@@ -1,11 +1,15 @@
 # patterns · baileyes/eyes
 
-Интерактивная визуализация паттернов и приёмов Java Spring Boot: суть, UML-структура, живые JS-демо и Java-код из репозитория `baileyes/eyes`.
+**[Русский](README.md)** · [English](README.en.md)
 
-[![Java 8+](https://img.shields.io/badge/Java-8%2B-orange?style=flat-square&logo=java)](https://www.oracle.com/java/)
-[![Spring Boot 2.7](https://img.shields.io/badge/Spring%20Boot-2.7.18-brightgreen?style=flat-square&logo=spring)](https://spring.io/projects/spring-boot)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](./LICENSE)
-[![Frontend](https://img.shields.io/badge/Frontend-vanilla%20JS%2C%20no%20bundler-blue?style=flat-square)](./src/main/resources/static/)
+<p align="left">
+  <a href="https://github.com/baileyseye/patterns/actions/workflows/deploy-pages.yml"><img src="https://github.com/baileyseye/patterns/actions/workflows/deploy-pages.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg" alt="License: AGPL-3.0">
+  <img src="https://img.shields.io/badge/Java-8%2B-orange?logo=openjdk&logoColor=white" alt="Java 8+">
+  <img src="https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github" alt="Demo">
+</p>
+
+Интерактивная визуализация паттернов и приёмов Java Spring Boot: суть, UML-структура, живые JS-демо и Java-код из репозитория `baileyes/eyes`.
 
 ---
 
@@ -191,13 +195,13 @@ node tools/sync-snippets.js
 node tools/build-pattern-index.js
 ```
 
-Новый паттерн: создайте `src/main/resources/static/patterns/<id>.js` с вызовом `App.registerPattern('<id>', { ... })` (метаданные, `essence`, `diagram`, `demo`, `code`), добавьте карточку в `app.js` в `ORDER` и `NOTES`, категорию в `CATS` и пересоберите индекс. Подробнее см. карту проекта в Obsidian.
+Новый паттерн: создайте `src/main/resources/static/patterns/<id>.js` с вызовом `App.registerPattern('<id>', { ... })` (метаданные, `essence`, `diagram`, `demo`, `code`), добавьте карточку в `app.js` в `ORDER` и `NOTES`, категорию в `CATS` и пересоберите индекс.
 
 ---
 
 ## License
 
-[MIT](./LICENSE) © 2026 baileyes/eyes
+[AGPL-3.0](./LICENSE) © 2026 baileyes/eyes
 
 ---
 

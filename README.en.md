@@ -9,205 +9,197 @@
   <img src="https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github" alt="Demo">
 </p>
 
-An interactive visualization of design patterns (GoF) on **Java Spring Boot**, with live JS demos, UML structures and source code.
+An interactive visualization of Java Spring Boot patterns and techniques: the essence, UML structure, live JS demos, and Java code from the `baileyes/eyes` repository.
 
 ---
 
-## 📦 What's inside
+## What's inside
 
 | Section | Description |
-|--------|----------|
-| **21** patterns | 8 GoF patterns + 4 Spring infrastructure modules + 3 integration + 5 reliability + 1 distributed data |
-| **7** categories | Creational, Structural, Behavioral, Spring Infra, Integration + Reliability + Distributed Data |
-| **~125** Java classes | Real implementations, not pseudocode |
-| **0** external dependencies | The frontend is pure HTML/CSS/JS, no CDN and no bundlers |
+|---------|-------------|
+| **21 cards** | 8 GoF cards (9 patterns: Factory Method and Abstract Factory share one card), 4 integration and data cards, 9 reliability and platform cards |
+| **3 shelves** | Classic GoF · Integration and data · Reliability and platform |
+| **202 Java files** | 21 example folders; 106 snippets in the UI are synchronized with the files |
+| **0 bundlers** | The frontend is vanilla HTML/CSS/JS: a core, an index, and pattern modules loaded on demand; the site includes a 1×1 Scarf analytics pixel |
+
+GoF patterns, integration architectures, and Spring/Kafka mechanisms live on separate shelves. The "Reliability and platform" cards explicitly state that these are infrastructure solutions, not GoF patterns.
 
 ---
 
-## 🚀 Quick start
+## Quick start
 
 ```bash
-# Сборка
+# Build the visualization
 ./gradlew build
 
-# Запуск (встроенный Tomcat)
-java -jar build/patterns-visualization-0.0.1-SNAPSHOT.jar
+# Run (embedded Tomcat)
+java -jar build/libs/patterns-visualization-0.0.1-SNAPSHOT.jar
 
-# Открыть
+# Open
 http://localhost:8080
 ```
 
-The frontend is static: it is served by the embedded Tomcat from `src/main/resources/static/`.
+The frontend is static and lives in `src/main/resources/static/`. No build is needed to edit the UI: open `src/main/resources/static/index.html` in a browser or serve that folder with any static server. Maven alternative: `mvn spring-boot:run`.
 
 ---
 
-## 🌐 Deploying to GitHub Pages
+## Deploying to GitHub Pages
 
-The frontend makes no requests to the backend: every interactive demo runs in the browser, so the site can be published as ordinary static content.
-
-On a push to `master`, the workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) copies `src/main/resources/static/` and publishes it to GitHub Pages.
+The frontend makes no requests to the backend: every demo runs in the browser. On a push to `master`, the workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) copies `src/main/resources/static/` together with `patterns/`, `pattern-index.js`, `robots.txt`, and `sitemap.xml` to GitHub Pages.
 
 1. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Push to `master` (or run it manually: **Actions → Deploy frontend to GitHub Pages → Run workflow**).
+2. Push to `master` or run it manually: **Actions → Deploy frontend to GitHub Pages → Run workflow**.
 3. The site will be available at `https://baileyseye.github.io/patterns/`.
 
-Alternatives that need no Actions setup: Cloudflare Pages, Netlify or Vercel. point the root at `src/main/resources/static`, leave the build command empty and choose no framework.
+---
+
+## How the examples are organized
+
+The folders `factory/`, `strategy/`, `kafka-starter/`, and the other 18 are reference examples, not Gradle modules. The root build produces only the visualization:
+
+```
+src/main/java/baileyes/eyes/patterns/PatternsVisualizationApplication.java
+src/main/resources/static/...
+```
+
+`settings.gradle` includes only the root project `patterns-visualization`, and the root `build.gradle` and `pom.xml` declare only `spring-boot-starter-web`. To compile the examples you need Lombok, Spring Data JPA, Spring Kafka, OpenFeign, Resilience4j, Apache Avro, PostgreSQL JDBC, and other libraries; the root build does not have these dependencies.
+
+What is done to stay honest:
+
+- The example sources are written for Java 8 syntax and APIs: `javax.*` instead of `jakarta.*`, no `var`, `List.of`, or `Stream.toList()`.
+- Snippets in the cards are not copied by hand; they are synchronized from files with `node tools/sync-snippets.js`. Package labels in the code panels match the real files.
+- Browser demos are a JS simulation of the logic and do not run Java code.
+- `AgreementFacade` in API Composition handles a failing source with `handle`: the failed service returns an empty list, and the remaining data is returned as a partial result.
+- `cqrs/k8s/` contains Service manifests and a README describing the StatefulSet scheme; there is no separate StatefulSet manifest.
+- `kafka-starter` uses Apache Avro without Confluent Schema Registry: the config has a `schema.registry.url` property, but serialization is custom.
 
 ---
 
-## 🎯 Patterns
+## Patterns and techniques
 
-### GoF · Creational
+### Classic GoF
 
-> *Who creates objects, and how*
+| # | Name | Folder | Description |
+|---|------|--------|-------------|
+| 01 | **Factory Method + Abstract Factory** | `factory/` | Two creational patterns in one card: `ToyFactory.someOperation()` + `PetToyFactory`, products `PetToy`, `BallToy`, `RopeToy`, `CatToy`, `DogToy` |
+| 02 | **Adapter** | `adapter/` | `ToyAdapter` and `RoboToyAdapter` adapt incompatible legacy APIs (`OldCatToy.playOldToy`, `RoboCatToy.start`) to the `NewCatToy.play()` contract without changing the client or legacy classes |
+| 03 | **Bridge** | `bridge/` | Two independent hierarchies: `Animal` and `AnimalBehavior`; `BridgeService` depends only on `List<Animal>`, implementations are wired with `@Qualifier` |
+| 04 | **Decorator** | `decorator/` | A tower of `BaseServiceDecorator` with `First/Second/ThirdDecorator` is assembled at runtime without 2^N subclasses; the demo compares it with Proxy |
+| 05 | **Facade** | `facade/` | The single entry point `AsyncService.executeAsyncTasks()` hides `SubsystemA` and `SubsystemB` and their `thenCombine` composition; parallel execution is an implementation detail of this example |
+| 06 | **Strategy** | `strategy/` | `Map<Animals, AnimalStrategy>` inside `AnimalContext` instead of `switch`: a new strategy is a new class |
+| 07 | **State** | `state/` | A document lifecycle with five states; transitions live in the `DocumentState` enum, and `Document` delegates the call to the current state |
+| 08 | **Chain of Responsibility** | `chains/` | `ChainManager` runs `ProcessDataDto` through `List<ChainPart>` ordered by `@Order`; a separate chain variant is selected by `@ConditionalOnProperty(chain.mode)` |
 
-| # | Pattern | Module | Description |
-|---|---------|--------|----------|
-| 01 | **Factory Method + Abstract Factory** | `factory/` | `ToyFactory.someOperation()` + `PetToyFactory`: two levels of factories. Products: `PetToy`, `BallToy`, `RopeToy`, `DogChewToy`, `CatScratcher` |
+### Integration and data
 
-### GoF · Behavioral
+| # | Name | Folder | Description |
+|---|------|--------|-------------|
+| 09 | **API Composition (BFF)** | `api-composition/` | `CompositeController` → `AgreementFacade`: parallel Feign calls, DTO aggregation into `Map<String, List<CommonDto>>`, partial result when a source fails |
+| 10 | **Transactional Outbox** | `transactional-outbox/` | `OrderService.createOrder()` writes `orders` and `outbox_event` in one transaction; `OutboxRelay` publishes events to Kafka and marks them `PUBLISHED`, at-least-once delivery |
+| 11 | **Transactional Inbox** | `transactional-inbox/` | `@KafkaListener` + `inbox_message` with the `messageId` primary key: a duplicate is rejected by the unique key, inbox and projection are committed in one transaction |
+| 12 | **CQRS + Read/Write Splitting** | `cqrs/` | `@Transactional` goes to the primary, `@Transactional(readOnly = true)` goes to replicas via `ReadWriteRoutingDataSource`; replication lag, read-your-writes, and primary failover are shown |
 
-> *Distribution of responsibility*
+### Reliability and platform
 
-| # | Pattern | Module | Description |
-|---|---------|--------|----------|
-| 02 | **Strategy** | `strategy/` | `Map<Animals, AnimalStrategy>` inside `AnimalContext`: strategy selection without `switch`. Strategies: `CatStrategy`, `DogStrategy` |
-| 03 | **State** | `state/` | A document lifecycle of five states: three non-terminal (`UNDER_REVIEW`, `AWAITING_CONFIRMATION`, `REVISION_REQUIRED`) and two terminal ones. Transitions are defined in the `DocumentState` enum. Classes: `Document`, `DocumentService` |
-| 04 | **Chains** (Chain of Responsibility) | `chains/` | `ChainManager` runs `ProcessDataDto` through a `List<ChainPart>` ordered by `@Order`; the DTO changes at every link. The second frame is `VariantChainManager` + `@ConditionalOnProperty(chain.mode)`: Spring picks either the `address` strategy (`1,3,5,7`: address normalization) or `delivery` (`2,4,6,8`: delivery enrichment) (Strategy inside Chain) |
-
-### GoF · Structural
-
-> *Composition of classes and objects*
-
-| # | Pattern | Module | Description |
-|---|---------|--------|----------|
-| 05 | **Adapter** | `adapter/` | `ToyAdapter` and `RoboToyAdapter` adapt incompatible legacy APIs (`OldCatToy.playOldToy(mode)`, `RoboCatToy.start(program)`) to the `NewCatToy.play()` contract. The `AdapterService` client does not change, and a new source is plugged in with a new adapter |
-| 06 | **Bridge** | `bridge/` | `Animal` + `AnimalBehavior`: two independent hierarchies. `BridgeService` depends only on `List<Animal>` and calls `showBehavior()`, while `@Qualifier` binds `HappyCat` to `CatBehavior` and `HappyDog` to `DogBehavior` |
-| 07 | **Decorator** | `decorator/` | `BaseServiceDecorator` wraps `BaseService`: `FirstDecorator`, `SecondDecorator` and `ThirdDecorator` add their own parts to `RandomDataDTO.data`. The tower is assembled at runtime via `performDecoratedAction(first, second, third)`, with no 2^N subclasses and no changes to `BaseService`. The demo shows the tower on the left, the call trace on the right, and a comparison with Proxy: extending the result versus controlling/replacing the call |
-| 08 | **Facade + async composition** | `facade/`, `api-composition/` | `Facade.performTasks()` = `taskA.thenCombine(taskB)`. When run in parallel the total equals `max(A, B)`, not the sum; the client makes one call and knows nothing about the subsystems. Classes: `Facade`, `SubsystemA`, `SubsystemB`, `AsyncService` |
-
-### Spring Infrastructure
-
-> *Starters, aspects and cross-cutting infrastructure*
-
-| # | Pattern | Module | Description |
-|---|---------|--------|----------|
-| 09 | **Circuit-breaker** (Spring Aspect) | `circuit-breaker/` | `CircuitBreakerAspect` automatically wraps service methods in `defaultCircuitBreaker`. If the class already has a `CircuitBreaker` field, the aspect performs `pjp.proceed()` and does not impose the default policy: the service calls `userDataCircuitBreaker` itself with its own thresholds. The demo shows two sets of metrics and a "service owns its CircuitBreaker" mode |
-| 10 | **GlobalExceptionHandler** | `exceptionhandler/` | Centralized error handling via `@RestControllerAdvice` + `@ExceptionHandler`: exception type → HTTP status and `ErrorResponse`. `@Order(Integer.MIN_VALUE)` protects security logic from a conflicting handler; `buildErrorResponseEntity` adds suppressed exceptions without changing the status |
-| 11 | **Logger-starter** | `logger-starter/` | Color aspect logger: intercepts `..controller..*` and `..service..*`, colors lines by HTTP method (GET green, POST yellow, DELETE red), service blue, errors bright red. Configured through auto-configuration |
-| 12 | **Kafka-starter** | `kafka-starter/` | Producer + Consumer: acks 0/1/all, `min.insync.replicas`, idempotence and transactions, partitions vs consumer group, broadcast via a unique group, ConsumerOld/ConsumerNew versions. Custom JSON/Avro |
-
-### Integration
-
-> *Aggregation and consistency of remote microservices*
-
-| # | Pattern | Module | Description |
-|---|---------|--------|----------|
-| 13 | **api-composition (BFF)** | `api-composition/` | Backend-for-Frontend with Feign clients, DTO transformation, `@Qualifier` for the backends |
-| 14 | **Transactional Outbox** | `transactional-outbox/` | `OrderService.createOrder()` writes `orders` and `outbox_event` in a single `@Transactional` transaction; `OutboxRelay` publishes `PENDING` events to Kafka and marks them `PUBLISHED` |
-| 15 | **Transactional Inbox** | `transactional-inbox/` | `@KafkaListener` + `inbox_message` with PK `messageId`: the consumer first does an `INSERT` into the inbox, a duplicate is rejected by the unique key, then the inbox and the projection are committed in one transaction |
-
-### Reliability
-
-> *Limits, retries and failure isolation*
-
-| # | Pattern | Module | Description |
-|---|---------|--------|----------|
-| 16 | **Rate Limiter** | `rate-limiter/` | Token bucket per key (user/IP/tenant): burst within capacity, refill, `429 + Retry-After`; in-memory or atomic Redis Lua |
-| 17 | **Retry + Jitter** | `retry-jitter/` | Exponential backoff with full jitter: `base × 2^attempt` + a random spread, so clients do not cause a retry storm |
-| 18 | **Dead Letter Topic** | `dead-letter-topic/` | `DefaultErrorHandler` + `DeadLetterPublishingRecoverer`: once the retries are exhausted, the poison message goes to `orders.DLT`, then replay |
-| 19 | **Retry Topic** | `retry-topic/` | `@RetryableTopic`: non-blocking retries via `orders-retry-0/1/2`, after them the message goes to `orders.DLT`, and the main consumer keeps working |
-| 20 | **Backpressure** | `backpressure/` | Bounded queue + `ThreadPoolExecutor` + rejection policy: Abort → 429/503, CallerRuns, DiscardOldest, Discard |
-
-### Distributed Data
-
-> *Consistency and read/write routing*
-
-| # | Pattern | Module | Description |
-|---|---------|--------|----------|
-| 21 | **CQRS + read/write splitting** | `cqrs/` | PostgreSQL StatefulSet + headless Service: `@Transactional` → primary, `@Transactional(readOnly=true)` → replicas via `ReadWriteRoutingDataSource`; replication lag and read-your-writes are shown separately |
+| # | Name | Folder | Description |
+|---|------|--------|-------------|
+| 13 | **Rate Limiter** | `rate-limiter/` | Token bucket per key (user, IP, tenant): burst, refill, `429 + Retry-After`; in-memory variant and atomic Redis Lua |
+| 14 | **Backpressure** | `backpressure/` | Bounded queue and `ThreadPoolExecutor` with rejection policies: Abort → 429/503, CallerRuns, DiscardOldest, Discard |
+| 15 | **Retry + Jitter** | `retry-jitter/` | Custom `RetryExecutor` and `@Retryable`: exponential backoff with full jitter against retry storms; only idempotent operations are retried |
+| 16 | **Retry Topic** | `retry-topic/` | `@RetryableTopic`: non-blocking retries via `orders-retry-0/1/2`, then `orders.DLT`; the main consumer keeps working |
+| 17 | **Dead Letter Topic** | `dead-letter-topic/` | `DefaultErrorHandler` + `DeadLetterPublishingRecoverer`: a poison message goes to `orders.DLT` for analysis and replay back to the main topic |
+| 18 | **Circuit Breaker** | `circuit-breaker/` | `CircuitBreakerAspect` wraps service methods in `defaultCircuitBreaker`; if the service already has a `CircuitBreaker` field, the aspect hands control over to it. Built on Resilience4j |
+| 19 | **Global Exception Handler** | `exceptionhandler/` | `@RestControllerAdvice` + `@ExceptionHandler`: a single `ErrorResponse` JSON, `@Order(Integer.MIN_VALUE)` for conflicting handlers, suppressed exceptions without changing the status |
+| 20 | **Logger Starter** | `logger-starter/` | `AspectLogger` intercepts `..controller..*` and `..service..*`, colors lines by HTTP method and call type; configured via auto-configuration |
+| 21 | **Kafka Starter** | `kafka-starter/` | Four scenarios in one card: acks and `min.insync.replicas`, partitions vs consumer group, broadcast via a unique group, `OrderEventConsumerOld/New` versions |
 
 ---
 
-## 🖥 Screenshots
+## Screenshots
 
-### Main screen
+### Home page: three shelves and honest counters
 
-The general visualization UI: navigation across patterns, categories, cards with UML diagrams.
+![Home page](docs/screenshots/01-overview.png)
 
-![Main screen](docs/screenshots/01-overview.png)
+### Chain of Responsibility: interactive demo
 
-### Chains: interactive demo
+`ChainManager → FirstChainPart → SecondChainPart → Result`: order is defined by `@Order`, and below the pipeline you can see a snapshot of `ProcessDataDto` after each link. The second frame shows chain variant selection via `@ConditionalOnProperty`.
 
-Visualization of the data processing chain: `ChainManager → FirstChainPart → SecondChainPart → Result`. The order of the steps is defined by Spring's `@Order`, and below the pipeline you can see a snapshot of `ProcessDataDto` at every stage: which fields each link changed.
+![Chain of Responsibility demo](docs/screenshots/02-chains-demo.png)
 
-The second frame shows the synergy with **Strategy**: `VariantChainManager` injects `List<VariantChainPart>`, and `@ConditionalOnProperty(name = "chain.mode")` keeps in the context either the `address` strategy with links `1,3,5,7` (address normalization), or `delivery` with links `2,4,6,8` (delivery enrichment). The manager and the interface do not change: only the strategy that assembles the chain does.
+### Chain of Responsibility: Java code
 
-![Chains Demo](docs/screenshots/02-chains-demo.png)
+File tabs are synchronized with real sources: `package`, imports, and Javadoc match the files in `chains/`.
 
-### Chains: Java code
+![Chain of Responsibility Java code](docs/screenshots/03-chains-code.png)
 
-`FirstChainPart` and `SecondChainPart` really transform `AddressData` and return a new `ProcessDataDto`. The variant links are marked with `@ConditionalOnProperty`, and `VariantChainManager` works with whatever list Spring has assembled.
+### Kafka Starter: ACKs, ISR, and failures
 
-![Chains Code](docs/screenshots/03-chains-code.png)
+The first demo frame: `acks` and `min.insync.replicas`, broker failure, idempotence, and transactions. The card has four frames in total: delivery, partitions, broadcast, and versioning.
 
-### Kafka: advanced mode
-
-Four interactive frames: ACKs/ISR and failures, partitions vs consumers in a group, broadcast with a unique group, ConsumerOld/ConsumerNew migration. Shown here: `acks=0/1/all`, `min.insync.replicas`, producer/consumer crashes, an unavailable topic and the "1 partition → 1 consumer" rule.
-
-![Kafka Advanced](docs/screenshots/04-kafka-advanced.png)
+![Kafka Starter demo](docs/screenshots/04-kafka-advanced.png)
 
 ---
 
-## 🏗 Project architecture
+## Project architecture
 
 ```
 patterns/
 ├── src/main/
-│   ├── java/.../patterns/       # Главный Application
-│   └── resources/static/        # Фронтенд (HTML/CSS/JS)
-├── strategy/                    # Strategy
-├── state/                       # State
-├── chains/                      # Chain of Responsibility
-├── factory/                     # Factory + Abstract Factory
-├── adapter/                     # Adapter
-├── bridge/                      # Bridge
-├── decorator/                   # Decorator
-├── facade/                      # Facade
-├── circuit-breaker/             # Spring AOP Circuit Breaker
-├── exceptionhandler/            # Global Exception Handler
-├── logger-starter/              # Color Logger Starter
-├── kafka-starter/               # Kafka Producer/Consumer
-├── api-composition/             # BFF (Backend-for-Frontend)
-├── transactional-outbox/        # Outbox: atomic DB write + Kafka relay
-├── transactional-inbox/         # Inbox: idempotent Kafka consumer
-├── rate-limiter/                # Token bucket: local / Redis
-├── retry-jitter/                # Exponential backoff + full jitter
-├── dead-letter-topic/           # Kafka DLT + replay
-├── retry-topic/                 # Non-blocking Kafka retries
-├── backpressure/                # Bounded queue + rejection policy
-└── cqrs/                        # PostgreSQL primary/replica routing
+│   ├── java/.../patterns/       # Main Application (serves static files)
+│   └── resources/static/
+│       ├── index.html
+│       ├── styles.css
+│       ├── app.js               # Core: routing, search, themes, UML helpers
+│       ├── pattern-index.js     # Index for home and search (generated)
+│       ├── patterns/<id>.js     # 21 pattern modules loaded on demand
+│       ├── robots.txt
+│       └── sitemap.xml
+├── tools/
+│   ├── build-pattern-index.js   # Rebuild pattern-index.js
+│   └── sync-snippets.js         # Sync code[] with .java files
+├── factory/                     # Reference examples, outside the root build:
+├── strategy/ state/ chains/ adapter/ bridge/ decorator/ facade/
+├── circuit-breaker/ exceptionhandler/ logger-starter/ kafka-starter/
+├── api-composition/ transactional-outbox/ transactional-inbox/
+├── rate-limiter/ retry-jitter/ dead-letter-topic/ retry-topic/
+├── backpressure/ cqrs/
+└── docs/screenshots/
 ```
 
-Every pattern is a separate Gradle module with its own `*Application.java` and embedded Tomcat.
-
 ---
 
-## 📋 Tech stack
+## Tech stack
 
 | Layer | Stack |
-|------|------|
-| **Backend** | Java 8, Spring Boot 2.7.18, Spring Web, Spring Data JPA, Lombok, SLF4J |
-| **Integration** | Kafka (Confluent Avro schema), Spring Kafka DLT/Retry Topics, Transactional Outbox/Inbox |
-| **Reliability** | Token bucket, Spring Retry, custom `ThreadPoolExecutor` backpressure |
-| **Data** | PostgreSQL StatefulSet + headless Service, primary/replica routing |
-| **AOP** | Spring AOP (Circuit Breaker, Exception Handler, Rate Limit, Retry) |
-| **Frontend** | Vanilla HTML5, CSS3 (Grid/Flexbox, custom properties), ES6+ |
-| **Build** | Gradle 8.5 (dual: Gradle + Maven pom.xml) |
+|-------|-------|
+| **Visualization (root build)** | Java 8, Spring Boot 2.7.18, Spring Web (`spring-boot-starter-web`) |
+| **Examples (reference only, outside the build)** | Spring Web, Spring Data JPA (`javax.persistence`), Lombok, OpenFeign, Spring Kafka, Resilience4j, Apache Avro, PostgreSQL JDBC |
+| **Integration** | Kafka producer/consumer, DLT, `@RetryableTopic`, Transactional Outbox/Inbox, API Composition |
+| **Reliability** | Token bucket (local / Redis Lua), `RetryExecutor` with full jitter, bounded queue + `ThreadPoolExecutor`, Resilience4j Circuit Breaker |
+| **Data** | `ReadWriteRoutingDataSource`, `LazyConnectionDataSourceProxy`; `cqrs/k8s/` has Service manifests and a StatefulSet scheme description |
+| **AOP** | Spring AOP for Circuit Breaker, Rate Limit, and Retry; Exception Handler works via `@RestControllerAdvice` |
+| **Frontend** | Vanilla HTML/CSS/JS with no bundler: core, index, lazy pattern modules, dark and light themes, search, card layout |
+| **Build** | Gradle 8.5 + Maven `pom.xml` (both describe the same root project) |
+| **Analytics** | 1×1 Scarf pixel (`static.scarf.sh`, no cookies) in `index.html` and at the bottom of this README |
 
 ---
 
-## 📄 License
+## Maintaining content
+
+```bash
+# After editing .java files in the examples: update snippets in patterns/*.js
+node tools/sync-snippets.js
+
+# After editing titles, categories, or the set of patterns/*.js: rebuild the index
+node tools/build-pattern-index.js
+```
+
+To add a pattern: create `src/main/resources/static/patterns/<id>.js` calling `App.registerPattern('<id>', { ... })` (metadata, `essence`, `diagram`, `demo`, `code`), add the card to `app.js` in `ORDER` and `NOTES`, add the category to `CATS`, and rebuild the index.
+
+---
+
+## License
 
 [AGPL-3.0](./LICENSE) © 2026 baileyes/eyes
 
